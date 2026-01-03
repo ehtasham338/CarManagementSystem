@@ -1,0 +1,56 @@
+﻿@model CarManagmentSystem.Models.Car
+@{
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+    ViewData["Title"] = "Add Car";
+}
+
+<h3 class="mb-4">Add New Car</h3>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+<div class="card card-custom col-md-6 p-4">
+    <form asp-action="AddCar" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label class="form-label">Car Model</label>
+            <input asp-for="Model" class="form-control" />
+            <span asp-validation-for="Model" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Year</label>
+            <input asp-for="Year" type="number" class="form-control" />
+            <span asp-validation-for="Year" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Number Plate</label>
+            <input asp-for="NumberPlate" class="form-control" />
+            <span asp-validation-for="NumberPlate" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Engine Type</label>
+            <input asp-for="EngineType" class="form-control" />
+            <span asp-validation-for="EngineType" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Save Car
+        </button>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

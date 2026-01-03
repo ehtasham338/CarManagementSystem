@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Staff Panel</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+        body {
+            min-height: 100vh;
+            background-color: #f4f6f9;
+        }
+
+        /* Top Navbar */
+        .topbar {
+            background-color: #198754;
+            padding: 0.75rem 1.5rem;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .topbar h4 {
+                margin: 0;
+                font-weight: bold;
+            }
+
+            .topbar a {
+                color: white;
+                text-decoration: none;
+            }
+
+                .topbar a:hover {
+                    text-decoration: underline;
+                }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            min-height: 100vh;
+            background-color: #198754;
+            padding: 1rem;
+        }
+
+            .sidebar h5 {
+                color: white;
+                text-align: center;
+                margin-bottom: 1rem;
+                font-weight: bold;
+            }
+
+            .sidebar .nav-link {
+                display: block;
+                background-color: #218838;
+                color: white;
+                padding: 10px 15px;
+                margin-bottom: 10px;
+                border-radius: 8px;
+                transition: 0.3s;
+            }
+
+                .sidebar .nav-link:hover,
+                .sidebar .nav-link.active {
+                    background-color: #145c32;
+                    text-decoration: none;
+                }
+
+        /* Main Content */
+        main {
+            flex-grow: 1;
+            padding: 2rem;
+        }
+
+        .instructions-box {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #155724;
+        }
+
+       
+    </style>
+</head>
+<body>
+    <!-- Top Navbar -->
+    <div class="topbar">
+        <h4> Staff Panel</h4>
+        <a asp-controller="Auth" asp-action="Logout">Logout</a>
+    </div>
+
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <nav class="sidebar flex-column">
+            <h5>Menu</h5>
+            <a class="nav-link" asp-controller="Staff" asp-action="Dashboard">Dashboard</a>
+            <a class="nav-link" asp-controller="Staff" asp-action="AssignedRequests">My Assignments</a>
+            <a class="nav-link" asp-controller="Staff" asp-action="AddNotesPage">Add Notes</a>
+            <a class="nav-link" asp-controller="Staff" asp-action="UpdateStatusPage">Update Status</a>
+        </nav>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Mobile Sidebar Button -->
+            <button class="btn btn-success mb-3 d-md-none" onclick="toggleSidebar()"> Menu</button>
+
+            <!-- Instructions Box -->
+            <div class="instructions-box">
+                Welcome, <strong>@User.Identity.Name</strong>! Use the sidebar to manage assignments, add notes, or update status.
+            </div>
+
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('show');
+        }
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

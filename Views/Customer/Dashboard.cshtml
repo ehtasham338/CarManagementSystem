@@ -1,0 +1,40 @@
+﻿@{
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+    ViewData["Title"] = "Dashboard";
+}
+
+<h3 class="mb-4">Welcome 👋</h3>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<div class="row g-4">
+
+    <div class="col-md-6">
+        <div class="card card-custom p-4">
+            <h5 class="text-success">Our Services</h5>
+            <ul class="mt-2">
+                <li>Oil Change</li>
+                <li>Car Wash</li>
+                <li>Tyre Repair</li>
+                <li>Engine & Brake Repair</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card card-custom p-4">
+            <h5 class="text-primary">Quick Actions</h5>
+            <ul class="mt-2">
+                <li>Add new cars</li>
+                <li>Create service requests</li>
+                <li>Track request status</li>
+                <li>View bills & feedback</li>
+            </ul>
+        </div>
+    </div>
+</div>

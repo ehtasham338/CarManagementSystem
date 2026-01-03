@@ -1,0 +1,63 @@
+﻿@model IEnumerable<CarManagmentSystem.Models.ServiceRequests>
+@{
+    ViewData["Title"] = "Pending Service Requests";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="mb-4 text-center">Pending Service Requests</h2>
+
+<div class="mb-3 text-center">
+    <span class="badge bg-success">Total Requests: @ViewBag.TotalRequests</span>
+    <span class="badge bg-warning text-dark">Pending Requests: @ViewBag.PendingRequests</span>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center">No pending service requests found.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover text-center align-middle">
+            <thead class="table-success">
+                <tr>
+                    <th>Request ID</th>
+                    <th>Customer</th>
+                    <th>Car</th>
+                    <th>Service Type</th>
+                    <th>Status</th>
+                    <th>Requested Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.RequestId</td>
+                        <td>@item.User?.UserName ?? "N/A"</td>
+                        <td>@item.Car?.Model ?? "N/A" <br /> <small>@item.Car?.NumberPlate</small></td>
+                        <td>@item.ServiceType?.Name ?? "N/A"</td>
+                        <td>
+                            <span class="badge @(item.Status == "Pending" ? "bg-warning text-dark" : "bg-secondary")">@item.Status</span>
+                        </td>
+                        <td>@item.RequestedDate.ToString("dd-MM-yyyy")</td>
+                        <td>
+                            <form asp-action="UpdateRequestStatus" method="post" class="d-inline">
+                                <input type="hidden" name="requestId" value="@item.RequestId" />
+                                <input type="hidden" name="status" value="Approved" />
+                                <button class="btn btn-success btn-sm">Approve</button>
+                            </form>
+
+                            <form asp-action="UpdateRequestStatus" method="post" class="d-inline ms-1">
+                                <input type="hidden" name="requestId" value="@item.RequestId" />
+                                <input type="hidden" name="status" value="Rejected" />
+                                <button class="btn btn-danger btn-sm">Reject</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

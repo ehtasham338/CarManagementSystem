@@ -1,0 +1,38 @@
+﻿@model CarManagmentSystem.Models.CreateServiceRequestViewModel
+@{
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+    ViewData["Title"] = "Create Service Request";
+}
+
+<h3 class="mb-4">Create Service Request</h3>
+
+<div class="card card-custom col-md-6 p-4">
+    <form asp-action="CreateServiceRequest" method="post">
+
+        <div class="mb-3">
+            <label class="form-label">Select Car</label>
+            <select asp-for="CarId" asp-items="Model.Cars" class="form-control">
+                <option value="">-- Select Car --</option>
+            </select>
+            <span asp-validation-for="CarId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Select Service</label>
+            <select asp-for="ServiceTypeId" asp-items="Model.ServiceTypes" class="form-control">
+                <option value="">-- Select Service --</option>
+            </select>
+            <span asp-validation-for="ServiceTypeId" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Submit Request
+        </button>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

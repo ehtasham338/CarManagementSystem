@@ -1,0 +1,52 @@
+﻿@model IEnumerable<CarManagmentSystem.Models.StaffAssignment>
+@{
+    ViewData["Title"] = "Update Status";
+    Layout = "~/Views/Shared/_StaffLayout.cshtml";
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No assigned requests.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped text-center align-middle">
+            <thead class="table-success">
+                <tr>
+                    <th>Request ID</th>
+                    <th>Customer</th>
+                    <th>Car</th>
+                    <th>Service</th>
+                    <th>Current Status</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var assignment in Model)
+                {
+                    var req = assignment.ServiceRequest;
+                    <tr>
+                        <td>@req.RequestId</td>
+                        <td>@req.User.FullName</td>
+                        <td>@req.Car.Model</td>
+                        <td>@req.ServiceType.Name</td>
+                        <td>@req.Status</td>
+                        <td>
+                            <form asp-action="UpdateStatus" method="post" class="d-flex gap-2 justify-content-center">
+                                <input type="hidden" name="assignmentId" value="@assignment.AssignmentId" />
+                                <select name="status" class="form-select" style="width:auto;" required>
+                                    <option value="">Select Status</option>
+                                    <option value="Accepted">Accepted</option>
+                                    <option value="Working">Working</option>
+                                    <option value="Completed">Completed</option>
+                                </select>
+                                <button type="submit" class="btn btn-success btn-sm">Update</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

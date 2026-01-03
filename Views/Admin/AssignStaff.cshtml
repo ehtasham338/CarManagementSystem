@@ -1,0 +1,54 @@
+﻿@model IEnumerable<CarManagmentSystem.Models.ServiceRequests>
+@{
+    ViewData["Title"] = "Assign Staff";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="mb-4 text-center">Assign Staff to Approved Requests</h2>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped text-center align-middle">
+        <thead class="table-success">
+            <tr>
+                <th>Request ID</th>
+                <th>Customer</th>
+                <th>Car</th>
+                <th>Service</th>
+                <th>Assign Staff</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var req in Model)
+            {
+                <tr>
+                    <td>@req.RequestId</td>
+                    <td>@req.User.FullName</td>
+                    <td>@req.Car.Model</td>
+                    <td>@req.ServiceType.Name</td>
+                    <td>
+                        <form asp-action="AssignStaff" method="post" class="d-flex gap-2 justify-content-center">
+                            <input type="hidden" name="requestId" value="@req.RequestId" />
+                            <select name="staffId" class="form-select" required>
+                                <option value="">Select Staff</option>
+                                @if (ViewBag.StaffList != null)
+                                {
+                                    foreach (var staff in ViewBag.StaffList)
+                                    {
+                                        var staffName = staff.User != null ? staff.User.FullName : staff.Name;
+                                        <option value="@staff.StaffId">@staffName</option>
+                                    }
+                                }
+                            </select>
+                            <button type="submit" class="btn btn-success">Assign</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center mt-3">No approved requests available for assignment.</div>
+}
